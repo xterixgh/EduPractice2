@@ -21,7 +21,8 @@ namespace EduPractice2
             {
                 if (_dbService == null)
                 {
-                    var connectionString = "Host=localhost;Port=5432;Database=EducationPracticeCompany;Username=postgres;Password=frogot1";
+                    // Укажите свой пароль PostgreSQL после setup.ps1 / run_setup.py
+                    var connectionString = "Host=localhost;Port=5432;Database=EducationPracticeCompany;Username=postgres;Password=postgres";
                     _dbService = new DatabaseService(connectionString);
                 }
                 return _dbService;

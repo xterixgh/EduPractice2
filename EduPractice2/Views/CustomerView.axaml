@@ -8,25 +8,19 @@
         <Grid RowDefinitions="Auto,*">
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
                 <StackPanel>
-                    <TextBlock Text="🏭 СИСТЕМА УПРАВЛЕНИЯ ПРОИЗВОДСТВОМ" 
-                               FontFamily="Century Gothic" FontSize="18" FontWeight="Bold" 
-                               Foreground="#BB0C07"/>
-                    <TextBlock Text="ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА" 
-                               FontFamily="Century Gothic" FontSize="14" 
-                               Foreground="#4867AC" Margin="0,5,0,0"/>
+                    <TextBlock Text="🏭 СИСТЕМА УПРАВЛЕНИЯ ПРОИЗВОДСТВОМ" FontFamily="Century Gothic" FontSize="18" FontWeight="Bold" Foreground="#BB0C07"/>
+                    <TextBlock Text="ЛИЧНЫЙ КАБИНЕТ ЗАКАЗЧИКА" FontFamily="Century Gothic" FontSize="14" Foreground="#4867AC" Margin="0,5,0,0"/>
                 </StackPanel>
-                <Button Grid.Column="1" Content="ВЫХОД" 
-                        Command="{Binding LogoutCommand}"
-                        Background="#BB0C07" Foreground="White" 
-                        Padding="20,5" Cursor="Hand"
-                        FontFamily="Century Gothic" FontSize="13" FontWeight="Bold"/>
+                <Button Grid.Column="1" Content="ВЫХОД" Command="{Binding LogoutCommand}" Background="#BB0C07" Foreground="White" Padding="20,5" FontFamily="Century Gothic" FontWeight="Bold"/>
             </Grid>
-            <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="20" 
-                    BorderBrush="#4867AC" BorderThickness="1">
-                <TextBlock Text="Функционал Заказчика (Оформление заказов, Просмотр статуса)" 
-                           FontFamily="Century Gothic" FontSize="16" 
-                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
+            <Grid Grid.Row="1">
+                <Border IsVisible="{Binding ShowMenu}" Background="White" CornerRadius="5" Padding="30" BorderBrush="#4867AC" BorderThickness="1">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15">
+                        <Button Content="ЗАКАЗЫ" Command="{Binding OpenOrdersCommand}" Background="#BB0C07" Foreground="White" Padding="30,12" FontFamily="Century Gothic" FontSize="14" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+                <ContentControl Content="{Binding ChildViewModel}" IsVisible="{Binding !ShowMenu}"/>
+            </Grid>
         </Grid>
     </Grid>
 </UserControl>

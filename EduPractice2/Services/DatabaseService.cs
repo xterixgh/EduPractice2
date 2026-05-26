@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace EduPractice2.Services
 {
-    public class DatabaseService
+    public partial class DatabaseService
     {
         private readonly string _connectionString;
 

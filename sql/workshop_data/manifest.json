@@ -1,0 +1,22 @@
+[
+  {
+    "workshop_name": "Заготовительный цех",
+    "plan_file": "workshop_1.png"
+  },
+  {
+    "workshop_name": "Механический цех",
+    "plan_file": "workshop_2.png"
+  },
+  {
+    "workshop_name": "Покрасочный цех",
+    "plan_file": "workshop_3.png"
+  },
+  {
+    "workshop_name": "Сборочный цех",
+    "plan_file": "workshop_4.png"
+  },
+  {
+    "workshop_name": "Упаковочный цех",
+    "plan_file": "workshop_5.png"
+  }
+]

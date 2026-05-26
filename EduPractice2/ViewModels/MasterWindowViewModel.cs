@@ -1,43 +1,40 @@
-﻿using Avalonia;
-using Avalonia.Controls.ApplicationLifetimes;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EduPractice2.Models;
 using EduPractice2.Services;
-using System;
 using System.Windows.Input;
 
-namespace EduPractice2.ViewModels
+namespace EduPractice2.ViewModels;
+
+public partial class MasterWindowViewModel : ViewModelBase
 {
-    public partial class MasterWindowViewModel : ViewModelBase
+    private readonly MainWindowViewModel _main;
+
+    [ObservableProperty] private ViewModelBase? _childViewModel;
+    [ObservableProperty] private bool _showMenu = true;
+
+    public string UserRoleName => CurrentRole?.Name ?? "";
+    public ICommand LogoutCommand { get; }
+    public ICommand OpenOrdersCommand { get; }
+    public ICommand OpenSpecCommand { get; }
+    public ICommand BackToMenuCommand { get; }
+
+    public MasterWindowViewModel(User user, Role role, DatabaseService db, MainWindowViewModel main)
+        : base(user, role, db)
     {
-        private readonly DatabaseService _dbService;
-        private readonly MainWindowViewModel _mainWindowViewModel;
+        _main = main;
+        LogoutCommand = new RelayCommand(Logout);
+        OpenOrdersCommand = new RelayCommand(() => { ShowMenu = false; ChildViewModel = new OrdersViewModel(CurrentUser, CurrentRole, DbService, BackToMenu); });
+        OpenSpecCommand = new RelayCommand(() => { ShowMenu = false; ChildViewModel = new SpecificationViewModel(CurrentUser, CurrentRole, DbService, BackToMenu); });
+        BackToMenuCommand = new RelayCommand(BackToMenu);
+    }
 
-        public new User CurrentUser { get; }
-        public new Role CurrentRole { get; }
-        public string WelcomeMessage { get; }
-        public string UserRoleName => CurrentRole?.Name ?? "Неизвестно";
+    private void BackToMenu() { ChildViewModel = null; ShowMenu = true; }
 
-        public ICommand LogoutCommand { get; }
-
-        public MasterWindowViewModel(User user, Role role, DatabaseService dbService, MainWindowViewModel mainWindowViewModel)
-            : base(user, role, dbService)
-        {
-            CurrentUser = user;
-            CurrentRole = role;
-            _dbService = dbService;
-            _mainWindowViewModel = mainWindowViewModel;
-            WelcomeMessage = $"Панель мастера: {user.FullName ?? user.Login}";
-
-            LogoutCommand = new RelayCommand(Logout);
-        }
-
-        private new void Logout()
-        {
-            App.CurrentUser = null;
-            App.CurrentRole = null;
-            _mainWindowViewModel.NavigateToLogin();
-        }
+    private void Logout()
+    {
+        App.CurrentUser = null;
+        App.CurrentRole = null;
+        _main.NavigateToLogin();
     }
 }

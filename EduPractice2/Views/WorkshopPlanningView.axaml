@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="EduPractice2.Views.WorkshopPlanningView">
+    <Grid Margin="15" RowDefinitions="Auto,Auto,*,Auto">
+        <TextBlock Text="ПЛАНИРОВКА ЦЕХОВ" FontFamily="Century Gothic" FontSize="18" FontWeight="Bold" Foreground="#BB0C07"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,10,0,10">
+            <TextBlock Text="Цех:" VerticalAlignment="Center" FontFamily="Century Gothic"/>
+            <ComboBox Name="WorkshopComboBox" Width="280" SelectionChanged="WorkshopSelectionChanged"/>
+            <Button Content="Увеличить" Click="ZoomInClick" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Уменьшить" Click="ZoomOutClick" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Сохранить" Click="SaveClick" Background="#BB0C07" Foreground="White" Padding="10,5"/>
+            <Button Content="Отменить" Click="CancelClick" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="← Назад" Click="BackClick" Background="#4867AC" Foreground="White" Padding="10,5"/>
+        </StackPanel>
+        <Grid Grid.Row="2" ColumnDefinitions="180,*">
+            <Border Grid.Column="0" BorderBrush="#4867AC" BorderThickness="1" Padding="12" Margin="0,0,10,0" Background="White">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Значки" FontWeight="Bold" FontFamily="Century Gothic"/>
+                    <TextBlock Text="Перетащите на схему" FontSize="12" TextWrapping="Wrap" FontFamily="Century Gothic"/>
+                    <Border Name="ToolEquipment" Tag="Equipment" PointerPressed="ToolbarPointerPressed" Cursor="Hand" Padding="4" BorderBrush="#4867AC" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center" Spacing="4">
+                            <Image Name="ToolEquipmentImage" Width="48" Height="48"/>
+                            <TextBlock Text="Оборуд." FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Name="ToolExit" Tag="Exit" PointerPressed="ToolbarPointerPressed" Cursor="Hand" Padding="4" BorderBrush="#4867AC" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center" Spacing="4">
+                            <Image Name="ToolExitImage" Width="48" Height="48"/>
+                            <TextBlock Text="Выход" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Name="ToolFireExtinguisher" Tag="FireExtinguisher" PointerPressed="ToolbarPointerPressed" Cursor="Hand" Padding="4" BorderBrush="#4867AC" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center" Spacing="4">
+                            <Image Name="ToolFireImage" Width="48" Height="48"/>
+                            <TextBlock Text="Огнетуш." FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Name="ToolFirstAid" Tag="FirstAid" PointerPressed="ToolbarPointerPressed" Cursor="Hand" Padding="4" BorderBrush="#4867AC" BorderThickness="1">
+                        <StackPanel HorizontalAlignment="Center" Spacing="4">
+                            <Image Name="ToolFirstAidImage" Width="48" Height="48"/>
+                            <TextBlock Text="Аптечка" FontSize="11" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Удалить значок" Click="DeleteSelectedClick" Background="#BB0C07" Foreground="White"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="#4867AC" BorderThickness="1" Padding="8" Background="White">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <Grid Name="ZoomGrid">
+                        <Grid.RenderTransform>
+                            <ScaleTransform ScaleX="1" ScaleY="1"/>
+                        </Grid.RenderTransform>
+                        <Canvas Name="PlanCanvas" Background="White"
+                                PointerMoved="PlanCanvasPointerMoved"
+                                PointerReleased="PlanCanvasPointerReleased">
+                            <Image Name="PlanBackgroundImage" IsHitTestVisible="False"/>
+                        </Canvas>
+                    </Grid>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="3" Name="MessageTextBlock" Foreground="#BB0C07" Margin="0,8,0,0" FontFamily="Century Gothic"/>
+    </Grid>
+</UserControl>

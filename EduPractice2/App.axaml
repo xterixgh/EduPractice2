@@ -33,6 +33,33 @@
         <DataTemplate DataType="vm:CustomerWindowViewModel">
             <views:CustomerView />
         </DataTemplate>
+        <DataTemplate DataType="vm:OrdersViewModel">
+            <views:OrdersView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:CreateOrderViewModel">
+            <views:CreateOrderView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:MaterialsViewModel">
+            <views:MaterialsView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:ComponentsViewModel">
+            <views:ComponentsView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:StockReportViewModel">
+            <views:StockReportView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SpecificationViewModel">
+            <views:SpecificationView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:WorkshopPlanningViewModel">
+            <views:WorkshopPlanningView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:OrderPlanningViewModel">
+            <views:OrderPlanningView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:PrintReportViewModel">
+            <views:PrintReportView />
+        </DataTemplate>
     </Application.DataTemplates>
     
     <Application.Styles>

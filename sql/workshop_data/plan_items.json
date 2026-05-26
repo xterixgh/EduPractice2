@@ -1,0 +1,83 @@
+{
+  "Заготовительный цех": [
+    {
+      "icon_type": "Equipment",
+      "pos_x": 133.6,
+      "pos_y": 106.4
+    },
+    {
+      "icon_type": "Equipment",
+      "pos_x": 218.4,
+      "pos_y": 105.6
+    },
+    {
+      "icon_type": "Equipment",
+      "pos_x": 298.4,
+      "pos_y": 105.6
+    },
+    {
+      "icon_type": "FireExtinguisher",
+      "pos_x": 174.4,
+      "pos_y": 107.2
+    },
+    {
+      "icon_type": "FireExtinguisher",
+      "pos_x": 256.8,
+      "pos_y": 104.8
+    },
+    {
+      "icon_type": "FirstAid",
+      "pos_x": 132.8,
+      "pos_y": 154.4
+    }
+  ],
+  "Механический цех": [
+    {
+      "icon_type": "Exit",
+      "pos_x": 304.0,
+      "pos_y": 168.0
+    },
+    {
+      "icon_type": "Equipment",
+      "pos_x": 428.0,
+      "pos_y": 103.2
+    },
+    {
+      "icon_type": "FireExtinguisher",
+      "pos_x": 483.2,
+      "pos_y": 228.0
+    },
+    {
+      "icon_type": "FirstAid",
+      "pos_x": 402.4,
+      "pos_y": 272.0
+    }
+  ],
+  "Сборочный цех": [
+    {
+      "icon_type": "Equipment",
+      "pos_x": 231.2,
+      "pos_y": 136.8
+    },
+    {
+      "icon_type": "Exit",
+      "pos_x": 340.0,
+      "pos_y": 135.2
+    },
+    {
+      "icon_type": "FireExtinguisher",
+      "pos_x": 284.8,
+      "pos_y": 136.0
+    },
+    {
+      "icon_type": "FirstAid",
+      "pos_x": 286.4,
+      "pos_y": 189.6
+    },
+    {
+      "icon_type": "Equipment",
+      "pos_x": 284.8,
+      "pos_y": 89.6
+    }
+  ]
+}

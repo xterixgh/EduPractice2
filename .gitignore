@@ -361,3 +361,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# JetBrains Rider
+.idea/
+
+# Дубликат при копировании иконок
+EduPractice2/WorkshopAssets/WorkshopAssets/

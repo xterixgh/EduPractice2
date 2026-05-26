@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using EduPractice2.Services;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Input;
@@ -94,10 +95,16 @@ namespace EduPractice2.ViewModels
 
             try
             {
-                int customerId = 1;
+                var roles = await DbService.GetRolesAsync();
+                var customer = roles.FirstOrDefault(r => r.Name == "Заказчик");
+                if (customer == null)
+                {
+                    ErrorMessage = "Роль «Заказчик» не найдена в БД";
+                    return;
+                }
 
                 var success = await DbService.RegisterUserAsync(
-                    Login, Password, customerId,
+                    Login, Password, customer.IdRole,
                     string.IsNullOrWhiteSpace(FullName) ? null : FullName);
 
                 if (success)

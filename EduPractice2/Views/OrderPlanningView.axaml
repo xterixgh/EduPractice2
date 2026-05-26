@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:EduPractice2.ViewModels"
+             x:Class="EduPractice2.Views.OrderPlanningView"
+             x:DataType="vm:OrderPlanningViewModel">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="15">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="← Назад" Command="{Binding BackCommand}" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Печать / Сохранить в файл" Click="SaveFileClick" Background="#BB0C07" Foreground="White" Padding="10,5"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" Text="{Binding Title}" FontFamily="Century Gothic" FontSize="16" FontWeight="Bold" Foreground="#BB0C07" Margin="0,10,0,5"/>
+        <Grid Grid.Row="2" ColumnDefinitions="*,*">
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                <TextBlock Text="Потребности" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ListBox ItemsSource="{Binding NeedLines}" MaxHeight="200"/>
+                <TextBlock Text="{Binding SummaryText}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Диаграмма Ганта" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="320">
+                    <Canvas Name="GanttCanvas" Background="White"/>
+                </ScrollViewer>
+            </StackPanel>
+        </Grid>
+        <TextBox Grid.Row="3" Text="{Binding ReportText}" IsReadOnly="True" AcceptsReturn="True" Height="100" Margin="0,10,0,0" FontFamily="Consolas" FontSize="11"/>
+    </Grid>
+</UserControl>

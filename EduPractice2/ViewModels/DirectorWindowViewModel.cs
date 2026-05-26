@@ -73,6 +73,17 @@ namespace EduPractice2.ViewModels
         public ICommand DeleteCommand { get; }
         public ICommand LogoutCommand { get; }
         public ICommand EditEmployeeCommand { get; }
+        public ICommand OpenMaterialsCommand { get; }
+        public ICommand OpenComponentsCommand { get; }
+        public ICommand OpenStockReportCommand { get; }
+        public ICommand OpenWorkshopPlanningCommand { get; }
+        public ICommand BackToEmployeesCommand { get; }
+
+        [ObservableProperty]
+        private ViewModelBase? _childViewModel;
+
+        [ObservableProperty]
+        private bool _showEmployees = true;
 
         public DirectorWindowViewModel(User user, Role role, DatabaseService dbService,
                                        MainWindowViewModel mainWindowViewModel)
@@ -85,8 +96,24 @@ namespace EduPractice2.ViewModels
             ClearFormCommand = new RelayCommand(ClearForm);
             DeleteCommand = new RelayCommand(DeleteSelectedEmployeeAsync, CanDeleteSelected);
             EditEmployeeCommand = new RelayCommand<Employee>(EditEmployee);
+            OpenMaterialsCommand = new RelayCommand(() => { ShowEmployees = false; ChildViewModel = new MaterialsViewModel(CurrentUser, CurrentRole, DbService, ShowEmployeesPanel); });
+            OpenComponentsCommand = new RelayCommand(() => { ShowEmployees = false; ChildViewModel = new ComponentsViewModel(CurrentUser, CurrentRole, DbService, ShowEmployeesPanel); });
+            OpenStockReportCommand = new RelayCommand(() =>
+            {
+                ShowEmployees = false;
+                ChildViewModel = new StockReportViewModel(CurrentUser, CurrentRole, DbService, ShowEmployeesPanel,
+                    (t, txt) => ChildViewModel = new PrintReportViewModel(CurrentUser, CurrentRole, DbService, t, txt, ShowEmployeesPanel));
+            });
+            OpenWorkshopPlanningCommand = new RelayCommand(() => { ShowEmployees = false; ChildViewModel = new WorkshopPlanningViewModel(CurrentUser, CurrentRole, DbService, ShowEmployeesPanel); });
+            BackToEmployeesCommand = new RelayCommand(ShowEmployeesPanel);
 
             _ = LoadDataAsync();
+        }
+
+        private void ShowEmployeesPanel()
+        {
+            ChildViewModel = null;
+            ShowEmployees = true;
         }
 
         private async Task LoadDataAsync()

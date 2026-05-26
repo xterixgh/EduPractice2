@@ -36,4 +36,10 @@
   <ItemGroup>
     <Folder Include="image\" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Update="WorkshopAssets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

@@ -26,8 +26,18 @@
                     FontFamily="Century Gothic" FontSize="13" FontWeight="Bold"/>
         </Grid>
 
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,50,0,10" IsVisible="{Binding ShowEmployees}">
+            <Button Content="Работники" Command="{Binding BackToEmployeesCommand}" Background="#BB0C07" Foreground="White" Padding="10,5"/>
+            <Button Content="Материалы" Command="{Binding OpenMaterialsCommand}" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Комплектующие" Command="{Binding OpenComponentsCommand}" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Отчёт по складу" Command="{Binding OpenStockReportCommand}" Background="#4867AC" Foreground="White" Padding="10,5"/>
+            <Button Content="Планировка цехов" Command="{Binding OpenWorkshopPlanningCommand}" Background="#4867AC" Foreground="White" Padding="10,5"/>
+        </StackPanel>
+
+        <ContentControl Grid.Row="1" Grid.RowSpan="2" Content="{Binding ChildViewModel}" IsVisible="{Binding !ShowEmployees}"/>
+
         <!-- Список работников -->
-        <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="15" 
+        <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="15" IsVisible="{Binding ShowEmployees}" 
                 BorderBrush="#4867AC" BorderThickness="2" Margin="0,0,0,15">
             <Grid RowDefinitions="Auto,*">
                 <TextBlock Grid.Row="0" Text="СПИСОК РАБОТНИКОВ" 
@@ -81,7 +91,7 @@
         </Border>
 
         <!-- Форма добавления/редактирования -->
-        <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="5" Padding="20" 
+        <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="5" Padding="20" IsVisible="{Binding ShowEmployees}" 
                 BorderBrush="#F3CC8D" BorderThickness="2">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,*">
