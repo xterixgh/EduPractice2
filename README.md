@@ -2,7 +2,7 @@
 
 Учебная практика: десктопное приложение на **Avalonia (.NET 8)** + **PostgreSQL**.
 
-Репозиторий: https://github.com/Frogot102/EduPractice2
+Репозиторий: https://github.com/xterixgh/EduPractice2
 
 ---
 
@@ -23,7 +23,7 @@ IDE: **Rider**, **Visual Studio 2022** или **VS Code** с расширени�
 ### 1. Клонировать проект
 
 ```bash
-git clone https://github.com/Frogot102/EduPractice2.git
+git clone https://github.com/xterixgh/EduPractice2.git
 cd EduPractice2
 ```
 
