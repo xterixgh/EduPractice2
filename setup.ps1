@@ -6,10 +6,10 @@ param(
 $ErrorActionPreference = "Stop"
 $Root = $PSScriptRoot
 
-Write-Host "=== EduPractice2: настройка PostgreSQL ===" -ForegroundColor Cyan
+Write-Host "=== EduPractice2: PostgreSQL setup ===" -ForegroundColor Cyan
 
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
-    Write-Error "Python не найден. Установите Python 3 и добавьте в PATH."
+    Write-Error "Python was not found. Install Python 3 and add it to PATH."
 }
 
 $env:PGHOST = "localhost"
@@ -22,5 +22,5 @@ python -m pip install -r "$Root\sql\requirements.txt"
 python "$Root\sql\run_setup.py"
 
 Write-Host ""
-Write-Host "Готово. Проверьте строку подключения в EduPractice2/App.axaml.cs" -ForegroundColor Green
-Write-Host "Запуск: dotnet run --project `"$Root\EduPractice2\EduPractice2.csproj`""
+Write-Host "Done. Check connection string in EduPractice2/App.axaml.cs" -ForegroundColor Green
+Write-Host ("Run: dotnet run --project ""{0}\EduPractice2\EduPractice2.csproj""" -f $Root)

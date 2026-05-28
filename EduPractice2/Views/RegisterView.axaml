@@ -50,6 +50,11 @@
                          FontFamily="Century Gothic" FontSize="14" Padding="10"
                          Margin="0,0,0,15" Background="#FFFFFF" BorderBrush="#4867AC"/>
 
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#BB0C07" FontFamily="Century Gothic" FontSize="12"
+                           TextWrapping="Wrap" HorizontalAlignment="Center" Margin="0,10"
+                           IsVisible="{Binding ErrorMessage}"/>
+
                 <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ" Command="{Binding RegisterCommand}"
                         Background="#BB0C07" Foreground="#FFFFFF"
                         FontFamily="Century Gothic" FontSize="14" FontWeight="Bold"
